@@ -9,6 +9,14 @@ const App = {
   initLayout: function(title, rootPath = "../../") {
     console.log("App Initialized:", title); 
 
+    if (typeof window.speechSynthesis === 'undefined') {
+      window.speechSynthesis = {
+        cancel: function() {},
+        getVoices: function() { return []; },
+        speak: function() {}
+      };
+    }
+
     const path = window.location.pathname.toLowerCase();
     let moduleBtn = '';
     let isMenuPage = path.endsWith('index.html') || path.endsWith('/'); 
@@ -73,20 +81,33 @@ const App = {
     return filename;
   },
 
+  getVisitedPages: function() {
+    try {
+      const visited = JSON.parse(localStorage.getItem('c12_visited_v2') || '[]');
+      return Array.isArray(visited) ? visited : [];
+    } catch (error) {
+      return [];
+    }
+  },
+
   markPageAsVisited: function() {
     const uniqueId = this.getUniqueId(window.location.pathname);
     if (!uniqueId) return;
 
     // Save to LocalStorage
-    let visited = JSON.parse(localStorage.getItem('c12_visited_v2') || '[]');
+    let visited = this.getVisitedPages();
     if (!visited.includes(uniqueId)) {
       visited.push(uniqueId);
-      localStorage.setItem('c12_visited_v2', JSON.stringify(visited));
+      try {
+        localStorage.setItem('c12_visited_v2', JSON.stringify(visited));
+      } catch (error) {
+        // Progress tracking is optional when browser storage is unavailable.
+      }
     }
   },
 
   loadProgress: function() {
-    const visited = JSON.parse(localStorage.getItem('c12_visited_v2') || '[]');
+    const visited = this.getVisitedPages();
     const links = document.querySelectorAll('.lesson-btn'); 
     
     // Context detection for Index pages
@@ -117,6 +138,10 @@ const App = {
   // --- 3. ROBUST VOICE ENGINE ---
 
   loadVoices: function() {
+    if (typeof window.speechSynthesis === 'undefined') {
+      App.voices = [];
+      return;
+    }
     App.voices = window.speechSynthesis.getVoices();
   },
 
@@ -139,7 +164,7 @@ const App = {
     const sg = document.getElementById('speedGroup');
     if(sg) status ? sg.classList.add('disabled-area') : sg.classList.remove('disabled-area');
 
-    if (!status) window.speechSynthesis.cancel();
+    if (!status && typeof window.speechSynthesis !== 'undefined') window.speechSynthesis.cancel();
   },
 
   setSpeed: function(level) {
@@ -189,6 +214,11 @@ const App = {
       }
 
       // Scenario B: Voice ON (Wait for Audio)
+      if (typeof window.speechSynthesis === 'undefined') {
+        App.showToast("Error: Speech synthesis is unavailable in this browser.");
+        resolve();
+        return;
+      }
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       

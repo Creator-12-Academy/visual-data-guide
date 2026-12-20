@@ -163,6 +163,10 @@
   a.lesson-btn.active .status-dot { color: var(--accent); opacity: 1; }
 
   .combined-card { border-top: 4px solid var(--accent); }
+  .combined-card[aria-disabled="true"] { cursor: not-allowed; }
+  .combined-card[aria-disabled="true"]:hover { transform: none; border-color: var(--border); box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3); }
+  .combined-card .lesson-btn { opacity: 0.65; cursor: not-allowed; user-select: none; }
+  .combined-card .lesson-btn .status-dot { opacity: 1; filter: none; color: #94a3b8; font-size: 0.65rem; }
 
   /* --- 6. FOOTER --- */
   footer { 
@@ -384,111 +388,126 @@
       </div>
     </div>
 
-    <h2 class="section-title">PART 3: Combined Formulas (Advanced)</h2>
+    <h2 class="section-title">PART 3: Combined Formulas <span class="badge" style="position:static; display:inline-block; margin-left:0.5rem;">Coming Soon</span></h2>
     <div class="combined-grid">
-      
-      <div class="cat-card combined-card">
-        <a href="Combined_Formulas/01_Adv_Lookups/index.html" class="cat-header-link"><div class="cat-header-content"><div class="cat-icon">🔎</div><span class="cat-title">Advanced Lookups</span></div></a>
+
+      <div class="cat-card combined-card" aria-disabled="true">
+        <div class="cat-header-link" style="opacity:0.65; cursor:not-allowed;">
+          <span class="badge" style="position:static; display:inline-block; margin-bottom:0.5rem;">Coming Soon</span>
+          <div class="cat-header-content"><div class="cat-icon">🔎</div><span class="cat-title">Advanced Lookups</span></div>
+        </div>
         <div class="link-container"><div class="link-list">
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/01_index_match.html">01. INDEX + MATCH <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/02_index_match_match.html">02. INDEX + MATCH + MATCH <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/03_vlookup_choose.html">03. VLOOKUP + CHOOSE <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/04_xlookup_nested.html">04. XLOOKUP + XLOOKUP <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/05_vlookup_match.html">05. VLOOKUP + MATCH <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/06_multi_criteria.html">06. Multiple Criteria (Array) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/07_lookup_max.html">07. Lookup MAX Value <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/08_lookup_last.html">08. Lookup Last Value <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/09_hyperlink.html">09. Hyperlink Lookup <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/10_image.html">10. Image Lookup <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/11_case_sensitive.html">11. Case Sensitive Lookup <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/12_fuzzy.html">12. Closest Match (Fuzzy) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/13_wildcard.html">13. Wildcard Search (*) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/14_offset_match.html">14. OFFSET + MATCH <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/01_Adv_Lookups/15_indirect.html">15. INDIRECT + VLOOKUP <span class="status-dot">○</span></a>
+          <div class="lesson-btn">01. INDEX + MATCH <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">02. INDEX + MATCH + MATCH <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">03. VLOOKUP + CHOOSE <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">04. XLOOKUP + XLOOKUP <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">05. VLOOKUP + MATCH <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">06. Multiple Criteria (Array) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">07. Lookup MAX Value <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">08. Lookup Last Value <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">09. Hyperlink Lookup <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">10. Image Lookup <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">11. Case Sensitive Lookup <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">12. Closest Match (Fuzzy) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">13. Wildcard Search (*) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">14. OFFSET + MATCH <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">15. INDIRECT + VLOOKUP <span class="status-dot">Coming Soon</span></div>
         </div></div>
       </div>
 
-      <div class="cat-card combined-card">
-        <a href="Combined_Formulas/02_Text_Clean/index.html" class="cat-header-link"><div class="cat-header-content"><div class="cat-icon">🧹</div><span class="cat-title">Data Cleaning</span></div></a>
+      <div class="cat-card combined-card" aria-disabled="true">
+        <div class="cat-header-link" style="opacity:0.65; cursor:not-allowed;">
+          <span class="badge" style="position:static; display:inline-block; margin-bottom:0.5rem;">Coming Soon</span>
+          <div class="cat-header-content"><div class="cat-icon">🧹</div><span class="cat-title">Data Cleaning</span></div>
+        </div>
         <div class="link-container"><div class="link-list">
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/01_clean.html">01. TRIM + CLEAN + PROPER <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/02_first_name.html">02. Extract First Name <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/03_last_name.html">03. Extract Last Name <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/04_middle.html">04. Extract Middle Text <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/05_count_words.html">05. Count Words <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/06_breaks.html">06. Remove Line Breaks <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/07_numbers.html">07. Extract Numbers Only <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/08_split_rows.html">08. Split Cell to Rows <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/09_kpi.html">09. KPI Sentence <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/10_email.html">10. Get Username <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/11_mask.html">11. Mask Data (****) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/12_initials.html">12. Generate Initials <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/13_reverse.html">13. Reverse Text <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/14_spaces.html">14. Remove Double Spaces <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/02_Text_Clean/15_url.html">15. Parse URL Domain <span class="status-dot">○</span></a>
+          <div class="lesson-btn">01. TRIM + CLEAN + PROPER <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">02. Extract First Name <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">03. Extract Last Name <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">04. Extract Middle Text <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">05. Count Words <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">06. Remove Line Breaks <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">07. Extract Numbers Only <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">08. Split Cell to Rows <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">09. KPI Sentence <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">10. Get Username <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">11. Mask Data (****) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">12. Generate Initials <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">13. Reverse Text <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">14. Remove Double Spaces <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">15. Parse URL Domain <span class="status-dot">Coming Soon</span></div>
         </div></div>
       </div>
 
-      <div class="cat-card combined-card">
-        <a href="Combined_Formulas/03_Logic_Math/index.html" class="cat-header-link"><div class="cat-header-content"><div class="cat-icon">🧠</div><span class="cat-title">Complex Logic</span></div></a>
+      <div class="cat-card combined-card" aria-disabled="true">
+        <div class="cat-header-link" style="opacity:0.65; cursor:not-allowed;">
+          <span class="badge" style="position:static; display:inline-block; margin-bottom:0.5rem;">Coming Soon</span>
+          <div class="cat-header-content"><div class="cat-icon">🧠</div><span class="cat-title">Complex Logic</span></div>
+        </div>
         <div class="link-container"><div class="link-list">
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/01_sumproduct.html">01. SUMPRODUCT Logic <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/02_nested_alt.html">02. Nested IF Alternatives <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/03_weighted.html">03. Weighted Averages <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/04_offset.html">04. Dynamic Sum (OFFSET) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/05_commission.html">05. Tiered Commission <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/06_ifs.html">06. IFS vs Nested IF <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/07_switch_true.html">07. SWITCH(TRUE) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/08_between.html">08. Count Between Dates <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/09_highlight.html">09. Highlight Odd Rows <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/10_3d_sum.html">10. 3D Sum (Multi-Sheet) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/11_min_nz.html">11. Min Non-Zero <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/12_visible.html">12. Sum Visible Rows <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/13_rank_group.html">13. Rank within Group <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/14_unique_cond.html">14. Count Unique (Cond) <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/03_Logic_Math/15_top_avg.html">15. Average Top 5 <span class="status-dot">○</span></a>
+          <div class="lesson-btn">01. SUMPRODUCT Logic <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">02. Nested IF Alternatives <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">03. Weighted Averages <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">04. Dynamic Sum (OFFSET) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">05. Tiered Commission <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">06. IFS vs Nested IF <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">07. SWITCH(TRUE) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">08. Count Between Dates <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">09. Highlight Odd Rows <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">10. 3D Sum (Multi-Sheet) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">11. Min Non-Zero <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">12. Sum Visible Rows <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">13. Rank within Group <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">14. Count Unique (Cond) <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">15. Average Top 5 <span class="status-dot">Coming Soon</span></div>
         </div></div>
       </div>
 
-      <div class="cat-card combined-card">
-        <a href="Combined_Formulas/04_Date_Time/index.html" class="cat-header-link"><div class="cat-header-content"><div class="cat-icon">⏳</div><span class="cat-title">Date & Projects</span></div></a>
+      <div class="cat-card combined-card" aria-disabled="true">
+        <div class="cat-header-link" style="opacity:0.65; cursor:not-allowed;">
+          <span class="badge" style="position:static; display:inline-block; margin-bottom:0.5rem;">Coming Soon</span>
+          <div class="cat-header-content"><div class="cat-icon">⏳</div><span class="cat-title">Date &amp; Projects</span></div>
+        </div>
         <div class="link-container"><div class="link-list">
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/01_project.html">01. Project Due Date <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/02_age.html">02. Age Calculation <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/03_remaining.html">03. Days Remaining <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/04_fiscal_year.html">04. Fiscal Year <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/05_fiscal_q.html">05. Fiscal Quarter <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/06_first_day.html">06. First Day Next Month <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/07_last_day.html">07. Last Day Month <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/08_day_name.html">08. Get Day Name <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/09_week_start.html">09. Week Start Date <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/10_overlap.html">10. Overlapping Dates <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/11_time_diff.html">11. Time Difference <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/12_convert.html">12. Convert Text Date <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/13_anniversary.html">13. Next Anniversary <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/14_nearest.html">14. Nearest Workday <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/04_Date_Time/15_gantt.html">15. Gantt Chart Data <span class="status-dot">○</span></a>
+          <div class="lesson-btn">01. Project Due Date <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">02. Age Calculation <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">03. Days Remaining <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">04. Fiscal Year <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">05. Fiscal Quarter <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">06. First Day Next Month <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">07. Last Day Month <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">08. Get Day Name <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">09. Week Start Date <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">10. Overlapping Dates <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">11. Time Difference <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">12. Convert Text Date <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">13. Next Anniversary <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">14. Nearest Workday <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">15. Gantt Chart Data <span class="status-dot">Coming Soon</span></div>
         </div></div>
       </div>
 
-      <div class="cat-card combined-card">
-        <a href="Combined_Formulas/05_Dynamic_Arrays/index.html" class="cat-header-link"><div class="cat-header-content"><div class="cat-icon">✨</div><span class="cat-title">Dashboards</span></div></a>
+      <div class="cat-card combined-card" aria-disabled="true">
+        <div class="cat-header-link" style="opacity:0.65; cursor:not-allowed;">
+          <span class="badge" style="position:static; display:inline-block; margin-bottom:0.5rem;">Coming Soon</span>
+          <div class="cat-header-content"><div class="cat-icon">✨</div><span class="cat-title">Dashboards</span></div>
+        </div>
         <div class="link-container"><div class="link-list">
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/01_search.html">01. Search Bar <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/02_top10.html">02. Top 10 Dynamic <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/03_dropdown.html">03. Dependent Dropdown <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/04_duplicates.html">04. Extract Duplicates <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/05_compare.html">05. Compare Lists <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/06_transpose.html">06. Transpose Stack <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/07_calendar.html">07. Calendar Gen <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/08_top_bottom.html">08. Top N Bottom N <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/09_random.html">09. Random Sample <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/10_running.html">10. Running Total Array <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/11_split.html">11. Split Cols <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/12_unpivot.html">12. Unpivot Data <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/13_sheet.html">13. Sheet Index <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/14_image.html">14. Dynamic Image <span class="status-dot">○</span></a>
-          <a class="lesson-btn" href="Combined_Formulas/05_Dynamic_Arrays/15_lambda.html">15. Custom LAMBDA <span class="status-dot">○</span></a>
+          <div class="lesson-btn">01. Search Bar <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">02. Top 10 Dynamic <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">03. Dependent Dropdown <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">04. Extract Duplicates <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">05. Compare Lists <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">06. Transpose Stack <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">07. Calendar Gen <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">08. Top N Bottom N <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">09. Random Sample <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">10. Running Total Array <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">11. Split Cols <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">12. Unpivot Data <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">13. Sheet Index <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">14. Dynamic Image <span class="status-dot">Coming Soon</span></div>
+          <div class="lesson-btn">15. Custom LAMBDA <span class="status-dot">Coming Soon</span></div>
         </div></div>
       </div>
 
