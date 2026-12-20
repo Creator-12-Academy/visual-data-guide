@@ -143,6 +143,46 @@ a.lesson-btn.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.1);
 a.lesson-btn.active:hover { background: rgba(34, 197, 94, 0.2); transform: translateY(-3px); }
 a.lesson-btn.active .status-dot { opacity: 1; filter: grayscale(0); }
 
+.lesson-navigation {
+  width: min(100% - 2rem, 1200px);
+  margin: 0 auto 2rem;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+.lesson-navigation-link {
+  display: flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-main);
+}
+.lesson-navigation-link:hover { color: var(--text-primary); border-color: var(--accent); }
+.lesson-navigation-link.is-disabled { color: var(--text-dim); opacity: 0.5; pointer-events: none; }
+.lesson-progress { text-align: center; }
+.lesson-progress-position { color: var(--text-primary); font-size: 0.85rem; font-weight: 700; }
+.lesson-progress-status { color: var(--text-dim); font-size: 0.75rem; }
+.lesson-progress-track {
+  height: 0.35rem;
+  margin: 0.35rem 0;
+  overflow: hidden;
+  background: var(--bg-main);
+  border-radius: 1rem;
+}
+.lesson-progress-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+
 /* 8. TOAST */
 #toast { visibility: hidden; min-width: 250px; background-color: #1e293b; color: #fff; text-align: center; border-radius: 8px; padding: 12px; position: fixed; z-index: 1000; left: 50%; bottom: 30px; transform: translateX(-50%); box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 1px solid #ef4444; font-size: 0.85rem; }
 #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 4.5s; }
@@ -222,5 +262,7 @@ footer { text-align: center; padding: 2rem 1rem; color: var(--text-dim); font-si
 @media(max-width: 600px) {
   .nav-group { gap: 0.4rem; }
   .nav-link { padding: 0.4rem 0.55rem; }
+  .lesson-navigation { grid-template-columns: 1fr 1fr; }
+  .lesson-progress { grid-column: 1 / -1; grid-row: 1; }
 }
 
