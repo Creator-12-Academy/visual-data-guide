@@ -35,10 +35,11 @@ const App = {
     // B. Inject Header
     const headerHTML = `
       <div class="brand-area"><span class="brand-icon">∑</span><span class="brand-text">${title}</span></div>
-      <nav class="nav-group">${moduleBtn}<a href="${rootPath}index.html" class="nav-link nav-main"><span>🏠</span> Main Home</a></nav>
+      <nav class="nav-group">${moduleBtn}<button class="nav-link theme-toggle" id="theme-toggle" type="button">☀️ Light mode</button><a href="${rootPath}index.html" class="nav-link nav-main"><span>🏠</span> Main Home</a></nav>
     `;
     const headerEl = document.querySelector('header');
     if(headerEl) headerEl.innerHTML = headerHTML;
+    this.initTheme();
 
     // C. Inject Footer
     const footerHTML = `<div class="footer-links"><strong>Visual Data Guide</strong> by <a href="#" target="_blank">Creator 12 Academy</a> <span class="divider">|</span> Created by <a href="https://www.linkedin.com/in/iamnkannan/" target="_blank">Kannan N</a></div>`;
@@ -63,6 +64,41 @@ const App = {
     // Track Progress (Only if it's a lesson page, not a menu)
     if (!isMenuPage && !path.endsWith('about.html')) {
       this.markPageAsVisited();
+    }
+  },
+
+  initTheme: function() {
+    let theme = 'dark';
+    try {
+      const savedTheme = localStorage.getItem('c12_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+    } catch (error) {
+      // Theme selection still works when browser storage is unavailable.
+    }
+
+    this.applyTheme(theme);
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) toggle.addEventListener('click', () => this.toggleTheme());
+  },
+
+  applyTheme: function(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      const nextTheme = theme === 'dark' ? 'light' : 'dark';
+      toggle.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+      toggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+    }
+  },
+
+  toggleTheme: function() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    this.applyTheme(nextTheme);
+    try {
+      localStorage.setItem('c12_theme', nextTheme);
+    } catch (error) {
+      // The current page can still switch themes when storage is unavailable.
     }
   },
 
