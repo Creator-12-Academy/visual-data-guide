@@ -178,50 +178,7 @@ footer { text-align: center; padding: 2rem 1rem; color: var(--text-dim); font-si
 .match-found { background: var(--accent); color: #000; font-weight: bold; }
 .lookup-line { position: absolute; width: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent); transform-origin: left center; transition: all 0.5s ease-in-out; z-index: 20; opacity: 0; }
 
-/* 10. SQL JOIN VISUALIZER */
-.sql-page { width: 100%; max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-.sql-intro { margin-bottom: 1.5rem; }
-.sql-intro h1 { color: #fff; font-size: 2rem; margin-bottom: 0.5rem; }
-.sql-intro p, .sql-note { color: var(--text-dim); }
-.sql-panel {
-  background: var(--bg-card); border: 1px solid var(--border); border-radius: 1rem;
-  padding: 1.25rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-}
-.sql-panel h2 { max-width: none; margin-bottom: 0.75rem; }
-.sql-source-grid, .sql-results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.sql-source-grid { margin-bottom: 1.5rem; }
-.sql-table-wrap { overflow-x: auto; }
-.sql-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
-.sql-table th, .sql-table td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
-.sql-table th { color: var(--accent-sql); background: rgba(168, 85, 247, 0.08); font-weight: 700; }
-.sql-table tbody tr:last-child td { border-bottom: 0; }
-.sql-table .is-focused { background: rgba(168, 85, 247, 0.16); box-shadow: inset 3px 0 var(--accent-sql); }
-.sql-table .is-match td:first-child { color: #4ade80; font-weight: 700; }
-.sql-explainer { margin-bottom: 1rem; padding: 0.8rem 1rem; border-left: 3px solid var(--accent-sql); background: rgba(168, 85, 247, 0.08); color: var(--text-primary); }
-.sql-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
-.sql-controls button {
-  background: #334155; color: #fff; border: 1px solid #475569; border-radius: 0.5rem;
-  padding: 0.65rem 1rem; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s;
-}
-.sql-controls button:hover:not(:disabled) { background: #475569; }
-.sql-controls button:focus-visible { outline: 3px solid #c084fc; outline-offset: 2px; }
-.sql-controls button.primary { background: var(--accent-sql); color: #fff; border-color: var(--accent-sql); }
-.sql-controls button:disabled { opacity: 0.5; cursor: not-allowed; }
-.sql-status { min-height: 3.25rem; margin-bottom: 1rem; color: var(--text-primary); }
-.sql-result-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; margin-bottom: 0.75rem; }
-.sql-result-heading h3 { font-size: 1.05rem; }
-.sql-count { color: var(--text-dim); font-size: 0.85rem; white-space: nowrap; }
-.sql-query { margin-top: 1.5rem; }
-.sql-query pre { overflow-x: auto; white-space: pre; }
-.sql-note { margin-top: 0.75rem; font-size: 0.9rem; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-@media(max-width: 700px) {
-  .sql-source-grid, .sql-results-grid { grid-template-columns: 1fr; }
-  .sql-page { margin-top: 1.25rem; }
-  .sql-intro h1 { font-size: 1.65rem; }
-}
-
-/* 11. MOBILE RESPONSIVE */
+/* 10. MOBILE RESPONSIVE */
 @media(max-width: 800px) {
   .pageWrapper { grid-template-columns: 1fr; } 
   header { padding: 0.8rem; } 
