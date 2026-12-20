@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Database | Visual Data Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<header></header>
+
+<main class="sql-page">
+  <section class="sql-intro">
+    <h1>SQL Database: INNER JOIN vs LEFT JOIN</h1>
+    <p>Follow each customer as SQL checks for matching orders. Step through the rows to see why the two joins return different results.</p>
+  </section>
+
+  <section aria-labelledby="sample-tables-heading">
+    <h2 id="sample-tables-heading" class="sr-only">Sample tables</h2>
+    <div class="sql-source-grid">
+      <section class="sql-panel" aria-labelledby="customers-heading">
+        <h2 id="customers-heading">Customers</h2>
+        <div class="sql-table-wrap">
+          <table class="sql-table">
+            <thead><tr><th scope="col">customer_id</th><th scope="col">name</th></tr></thead>
+            <tbody id="customers-body"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="sql-panel" aria-labelledby="orders-heading">
+        <h2 id="orders-heading">Orders</h2>
+        <div class="sql-table-wrap">
+          <table class="sql-table">
+            <thead><tr><th scope="col">order_id</th><th scope="col">customer_id</th><th scope="col">item</th><th scope="col">amount</th></tr></thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="sql-panel" aria-labelledby="visualizer-heading">
+    <h2 id="visualizer-heading">Process the join row by row</h2>
+    <p class="sql-explainer" id="join-status" role="status" aria-live="polite"></p>
+    <div class="sql-controls" aria-label="Join visualizer controls">
+      <button type="button" id="previous-step">← Previous</button>
+      <button type="button" id="next-step" class="primary">Next customer →</button>
+      <button type="button" id="run-all">▶ Run all</button>
+      <button type="button" id="reset-join">↺ Reset</button>
+    </div>
+
+    <div class="sql-results-grid">
+      <section aria-labelledby="inner-heading">
+        <div class="sql-result-heading">
+          <h3 id="inner-heading">INNER JOIN</h3>
+          <span class="sql-count" id="inner-count">0 rows</span>
+        </div>
+        <div class="sql-table-wrap">
+          <table class="sql-table">
+            <thead><tr><th scope="col">Customer</th><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="inner-results"></tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="left-heading">
+        <div class="sql-result-heading">
+          <h3 id="left-heading">LEFT JOIN</h3>
+          <span class="sql-count" id="left-count">0 rows</span>
+        </div>
+        <div class="sql-table-wrap">
+          <table class="sql-table">
+            <thead><tr><th scope="col">Customer</th><th scope="col">Order</th><th scope="col">Item</th><th scope="col">Amount</th></tr></thead>
+            <tbody id="left-results"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <p class="sql-note">Both joins keep matching orders. When a customer has no order, INNER JOIN drops the customer; LEFT JOIN keeps them and fills the order columns with <code>NULL</code>. Neither join includes an order without a matching customer.</p>
+  </section>
+
+  <section class="sql-panel sql-query" aria-labelledby="query-heading">
+    <h2 id="query-heading">The SQL</h2>
+    <div class="codeArea">
+      <pre><span class="kwd">SELECT</span> c.name, o.order_id, o.item, o.amount
+<span class="kwd">FROM</span> Customers AS c
+<span class="kwd">INNER JOIN</span> Orders AS o
+  <span class="kwd">ON</span> c.customer_id = o.customer_id;
+
+<span class="kwd">-- Keep every customer, even when there is no matching order</span>
+<span class="kwd">SELECT</span> c.name, o.order_id, o.item, o.amount
+<span class="kwd">FROM</span> Customers AS c
+<span class="kwd">LEFT JOIN</span> Orders AS o
+  <span class="kwd">ON</span> c.customer_id = o.customer_id;</pre>
+    </div>
+  </section>
+</main>
+
+<footer></footer>
+
+<script src="../assets/app.js"></script>
+<script src="join-data.js"></script>
+<script src="join-visualizer.js"></script>
+</body>
+</html>

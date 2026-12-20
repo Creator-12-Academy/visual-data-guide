@@ -17,7 +17,7 @@ This project uses browser-native **Text-to-Speech** to narrate the logic as it h
 **Current Modules:**
 * ✅ **DAX Masterclass:** Complete 8-pillar roadmap covering Context Transition, Iterators, and Time Intelligence.
 * ✅ **Excel Formulas:** Extensive library of 100+ formulas, from VLOOKUP to Dynamic Arrays.
-* 🚧 **SQL:** (Coming Soon) Joins, Window Functions, and Query Logic.
+* ✅ **SQL Database:** Interactive INNER JOIN and LEFT JOIN visualizer.
 * 🚧 **M Language:** (Coming Soon) Power Query transformations and Data Mashup.
 
 ## ✨ Features
