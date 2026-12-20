@@ -65,6 +65,9 @@ const App = {
     if (!isMenuPage && !path.endsWith('about.html')) {
       this.markPageAsVisited();
     }
+    if (!isMenuPage && (path.includes('/dax/') || path.includes('/excel/'))) {
+      this.initLessonNavigation();
+    }
   },
 
   initTheme: function() {
@@ -169,6 +172,104 @@ const App = {
         if(dot) dot.textContent = '✅';
       }
     });
+  },
+
+  getLessonNavigationState: function(lessons, currentPath, visited) {
+    const currentUrl = new URL(currentPath, window.location.href);
+    const index = lessons.findIndex(lesson =>
+      new URL(lesson.url, currentUrl).pathname.toLowerCase() === currentUrl.pathname.toLowerCase()
+    );
+
+    if (index === -1) return null;
+
+    const visitedCount = lessons.reduce((count, lesson) => {
+      const lessonUrl = new URL(lesson.url, currentUrl);
+      return count + (visited.includes(this.getUniqueId(lessonUrl.pathname)) ? 1 : 0);
+    }, 0);
+
+    return { index, total: lessons.length, visitedCount };
+  },
+
+  initLessonNavigation: function() {
+    const indexUrl = new URL('../index.html', window.location.href);
+
+    fetch(indexUrl)
+      .then(response => {
+        if (!response.ok) throw new Error(`Lesson list request failed: ${response.status}`);
+        return response.text();
+      })
+      .then(html => {
+        const indexDocument = new DOMParser().parseFromString(html, 'text/html');
+        const lessons = Array.from(indexDocument.querySelectorAll('a.lesson-btn:not(.disabled)'))
+          .map(link => {
+            const title = link.cloneNode(true);
+            title.querySelectorAll('.status-dot').forEach(dot => dot.remove());
+            return {
+              title: title.textContent.trim().replace(/\s+/g, ' '),
+              url: new URL(link.getAttribute('href'), indexUrl)
+            };
+          });
+        const state = this.getLessonNavigationState(lessons, window.location.href, this.getVisitedPages());
+
+        if (!state) throw new Error(`Current lesson is missing from ${indexUrl.pathname}`);
+
+        const navigation = document.createElement('nav');
+        navigation.className = 'lesson-navigation';
+        navigation.setAttribute('aria-label', 'Lesson progress and navigation');
+
+        const createLessonLink = (lesson, label, disabled) => {
+          const link = document.createElement('a');
+          link.className = `lesson-navigation-link${disabled ? ' is-disabled' : ''}`;
+          link.textContent = label;
+          if (disabled) {
+            link.setAttribute('aria-disabled', 'true');
+            link.tabIndex = -1;
+          } else {
+            link.href = lesson.url.href;
+            link.setAttribute('aria-label', `${label}: ${lesson.title}`);
+          }
+          return link;
+        };
+
+        navigation.appendChild(createLessonLink(
+          lessons[state.index - 1],
+          '← Previous lesson',
+          state.index === 0
+        ));
+
+        const progress = document.createElement('div');
+        progress.className = 'lesson-progress';
+        const position = document.createElement('div');
+        position.className = 'lesson-progress-position';
+        position.textContent = `Lesson ${state.index + 1} of ${state.total}`;
+        const status = document.createElement('div');
+        status.className = 'lesson-progress-status';
+        status.textContent = `${state.visitedCount} of ${state.total} lessons visited`;
+        const progressBar = document.createElement('div');
+        progressBar.className = 'lesson-progress-track';
+        progressBar.setAttribute('role', 'progressbar');
+        progressBar.setAttribute('aria-label', 'Lessons visited');
+        progressBar.setAttribute('aria-valuemin', '0');
+        progressBar.setAttribute('aria-valuemax', String(state.total));
+        progressBar.setAttribute('aria-valuenow', String(state.visitedCount));
+        const progressFill = document.createElement('div');
+        progressFill.className = 'lesson-progress-fill';
+        progressFill.style.width = `${state.visitedCount / state.total * 100}%`;
+        progressBar.appendChild(progressFill);
+        progress.append(position, progressBar, status);
+        navigation.appendChild(progress);
+
+        navigation.appendChild(createLessonLink(
+          lessons[state.index + 1],
+          'Next lesson →',
+          state.index === state.total - 1
+        ));
+
+        const footer = document.querySelector('footer');
+        if (footer) footer.before(navigation);
+        else document.body.appendChild(navigation);
+      })
+      .catch(error => console.error('Unable to initialize lesson navigation.', error));
   },
 
   // --- 3. ROBUST VOICE ENGINE ---

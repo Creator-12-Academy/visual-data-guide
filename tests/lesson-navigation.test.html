@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lesson navigation tests</title>
+</head>
+<body>
+  <iframe id="dax-index" src="../DAX/index.html" hidden></iframe>
+  <iframe id="excel-index" src="../Excel/index.html" hidden></iframe>
+  <pre id="result">running</pre>
+  <script src="../assets/app.js"></script>
+  <script>
+    const failures = [];
+
+    function check(condition, message) {
+      if (!condition) failures.push(message);
+    }
+
+    function testModule(moduleName, frameId) {
+      const indexFrame = document.getElementById(frameId);
+      const indexDocument = indexFrame.contentDocument;
+      const indexUrl = indexFrame.contentWindow.location.href;
+      const links = Array.from(indexDocument.querySelectorAll('a.lesson-btn:not(.disabled)'));
+      const lessons = links.map(link => ({
+        url: new URL(link.getAttribute('href'), indexUrl)
+      }));
+
+      check(lessons.length > 0, `${moduleName} index lists lessons`);
+      links.forEach((link, index) => {
+        const lessonUrl = lessons[index].url;
+        check(lessonUrl.pathname.toLowerCase().includes(`/${moduleName.toLowerCase()}/`),
+          `${moduleName} lesson ${index + 1} stays in its module`);
+        check(lessonUrl.pathname.endsWith('.html'),
+          `${moduleName} lesson ${index + 1} points to an HTML page`);
+      });
+
+      const firstPath = lessons[0].url.pathname;
+      const lastPath = lessons[lessons.length - 1].url.pathname;
+      const first = App.getLessonNavigationState(lessons, `https://example.test${firstPath}`, []);
+      const last = App.getLessonNavigationState(lessons, `https://example.test${lastPath}`, []);
+      const visited = [
+        App.getUniqueId(firstPath),
+        App.getUniqueId(lastPath)
+      ];
+
+      check(first.index === 0, `${moduleName} first lesson has no previous lesson`);
+      check(first.total === lessons.length, `${moduleName} first lesson has accurate total`);
+      check(last.index === lessons.length - 1,
+        `${moduleName} last lesson has no next lesson`);
+      check(last.visitedCount === 0, `${moduleName} starts with zero visited lessons`);
+      check(App.getLessonNavigationState(
+        lessons, `https://example.test${firstPath}`, visited
+      ).visitedCount === (lessons.length === 1 ? 1 : 2),
+      `${moduleName} progress counts visited lessons only`);
+      check(App.getLessonNavigationState(
+        lessons, 'https://example.test/not-a-lesson.html', []
+      ) === null, `${moduleName} ignores paths outside its lesson list`);
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        testModule('DAX', 'dax-index');
+        testModule('Excel', 'excel-index');
+      } catch (error) {
+        failures.push(error.message);
+      }
+
+      const result = document.getElementById('result');
+      if (failures.length) {
+        result.textContent = `FAILED\n${failures.join('\n')}`;
+        document.documentElement.dataset.result = 'failed';
+      } else {
+        result.textContent = 'All lesson navigation tests passed.';
+        document.documentElement.dataset.result = 'passed';
+      }
+    });
+  </script>
+</body>
+</html>
